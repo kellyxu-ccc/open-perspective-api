@@ -1,0 +1,156 @@
+dataset,domain,languages,instances,perturbed,held_out,reference,url
+steam_reviews,Blogs & reviews,en zh ru pl ko pt cs es de sv ja it fr nl,1655899,48627,"",KieranPO'C (2023). 100 Million+ Steam Reviews,https://www.kaggle.com/datasets/kieranpoc/steam-reviews
+dolma3_pool · blogs & reviews,Blogs & reviews,en,102223,10,"",Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+brad,Blogs & reviews,ar,96173,607,"",Elnagar and Einea (2016). BRAD 1.0: Book Reviews in Arabic Dataset,https://doi.org/10.1109/AICCSA.2016.7945800
+hard,Blogs & reviews,ar,48651,606,"",Elnagar et al. (2018). Hotel Arabic-Reviews Dataset Construction for Sentiment Analysis Applications,https://doi.org/10.1007/978-3-319-67056-0_3
+nsmc,Blogs & reviews,ko,47643,0,yes,Park (2015). Naver Sentiment Movie Corpus v1.0,https://github.com/e9t/nsmc
+csfd,Blogs & reviews,cs,46104,1040,"",Habernal et al. (2013). Sentiment Analysis in Czech Social Media Using Supervised Machine Learning,https://aclanthology.org/W13-1609/
+dbrd,Blogs & reviews,nl,34193,36,"",van der Burgh and Verberne (2019). The merits of Universal Language Model Fine-tuning for Small Datasets -- a case with Dutch book reviews,https://arxiv.org/abs/1910.00896
+mall_cz,Blogs & reviews,cs,24208,309,"",Habernal et al. (2013). Sentiment Analysis in Czech Social Media Using Supervised Machine Learning,https://aclanthology.org/W13-1609/
+opensubtitles,Entertainment & media,hi ar id pl sv ja nl cs ru pt it zh es fr ko de,1583560,19100,"",Lison and Tiedemann (2016). OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV Subtitles,https://aclanthology.org/L16-1147/
+sporc,Entertainment & media,en,146776,0,"",Litterer et al. (2025). Mapping the Podcast Ecosystem with the Structured Podcast Research Corpus,https://aclanthology.org/2025.acl-long.1222/
+light,Entertainment & media,en,49793,0,yes,Urbanek et al. (2019). Learning to Speak and Act in a Fantasy Text Adventure Game,https://aclanthology.org/D19-1062/
+gutenberg · literature,Entertainment & media,sv es it de nl fr pt,39441,0,"",Project Gutenberg (2026). Project Gutenberg,https://www.gutenberg.org
+reddit_jokes,Entertainment & media,en,29080,0,"","Heitmann (2023). Arctic Shift: Making Reddit Data Accessible to Researchers, Moderators and Everyone Else",https://github.com/ArthurHeitmann/arctic_shift
+reddit_nosleep,Entertainment & media,en,27610,0,"","Heitmann (2023). Arctic Shift: Making Reddit Data Accessible to Researchers, Moderators and Everyone Else",https://github.com/ArthurHeitmann/arctic_shift
+reddit_writingprompts,Entertainment & media,en,26591,0,"","Heitmann (2023). Arctic Shift: Making Reddit Data Accessible to Researchers, Moderators and Everyone Else",https://github.com/ArthurHeitmann/arctic_shift
+reddit_shortstories,Entertainment & media,en,24095,0,"","Heitmann (2023). Arctic Shift: Making Reddit Data Accessible to Researchers, Moderators and Everyone Else",https://github.com/ArthurHeitmann/arctic_shift
+dolma3_pool · creative & transcripts,Entertainment & media,en,16327,5,"",Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+wildchat_public,Goal-oriented dialogue,en zh ru fr pt es ko ar de it id ja pl hi,1126277,4008,"",Wenting Zhao et al. (2024). WildChat: 1M ChatGPT Interaction Logs in the Wild,https://openreview.net/forum?id=Bl8u7ZRlbM
+wildchat_full,Goal-oriented dialogue,en ru es pt zh fr it ko ar id ja de,889364,12270,"",Wenting Zhao et al. (2024). WildChat: 1M ChatGPT Interaction Logs in the Wild,https://openreview.net/forum?id=Bl8u7ZRlbM
+lmsys_chat,Goal-oriented dialogue,en ru pt es fr it de zh ko ja pl ar,501912,3752,"",Zheng et al. (2024). LMSYS-Chat-1M: A Large-Scale Real-World LLM Conversation Dataset,https://proceedings.iclr.cc/paper_files/paper/2024/file/5f9bfdfe3685e4ccdbc0e7fb29cccf2a-Paper-Conference.pdf
+comparia,Goal-oriented dialogue,fr en es it,165641,563,"",Minist`ere de la Culture (2024). compar:IA Conversations,https://huggingface.co/datasets/ministere-culture/comparia-conversations
+hh_rlhf,Goal-oriented dialogue,en,111723,299,"","Yuntao Bai et al. (2022). Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback](https://arxiv.org/abs/2204.05862); [Deep Ganguli et al. (2022). Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned",https://arxiv.org/abs/2209.07858
+oasst2,Goal-oriented dialogue,en es ru zh de fr pt,111209,0,yes,Andreas Kopf et al. (2023). OpenAssistant Conversations -- Democratizing Large Language Model Alignment,https://arxiv.org/abs/2304.07327
+cat_aya,Goal-oriented dialogue,ar pt ja zh en es nl sv pl fr hi it id,73264,0,"",Singh et al. (2024). Aya Dataset: An Open-Access Collection for Multilingual Instruction Tuning,https://aclanthology.org/2024.acl-long.620/
+se_ja_so,Goal-oriented dialogue,ja,44030,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_pt_so,Goal-oriented dialogue,pt en,43920,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_es_so,Goal-oriented dialogue,es en,43841,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+cat_arena140k,Goal-oriented dialogue,en pl ru zh de ko ja fr es pt,43668,0,"",LMArena (2025). Arena Human Preference 140k,https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k
+se_academia,Goal-oriented dialogue,en,41300,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_ru_so,Goal-oriented dialogue,ru en,41062,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_workplace,Goal-oriented dialogue,en,39728,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+beavertails,Goal-oriented dialogue,en,33921,197,"",Ji et al. (2023). BeaverTails: Towards Improved Safety Alignment of LLM via a Human-Preference Dataset,https://proceedings.neurips.cc/paper_files/paper/2023/file/4dbb61cb68671edc4ca3712d70083b9f-Paper-Datasets_and_Benchmarks.pdf
+aegis2,Goal-oriented dialogue,en,31920,141,"",Ghosh et al. (2025). AEGIS2.0: A Diverse AI Safety Dataset and Risks Taxonomy for Alignment of LLM Guardrails,https://aclanthology.org/2025.naacl-long.306/
+se_money,Goal-oriented dialogue,en,27279,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_philosophy,Goal-oriented dialogue,en,25204,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+ptp · wildchat,Goal-oriented dialogue,id de nl en hi cs ar it fr pt ja zh ru pl es ko sv,19568,5013,"",Devansh Jain et al. (2024). PolygloToxicityPrompts: Multilingual Evaluation of Neural Toxic Degeneration in Large Language Models,https://arxiv.org/abs/2405.09373
+se_christianity,Goal-oriented dialogue,en,18638,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_buddhism,Goal-oriented dialogue,en,8342,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+se_parenting,Goal-oriented dialogue,en,7201,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+stanford_politeness · stack-exchange,Goal-oriented dialogue,en,5882,11,"",Danescu-Niculescu-Mizil et al. (2013). A computational approach to politeness with application to social factors,https://aclanthology.org/P13-1025/
+aya_redteaming,Goal-oriented dialogue,hi ru ar en es fr,5203,577,"",Aakanksha et al. (2024). The Multilingual Alignment Prism: Aligning Global and Local Preferences to Reduce Harm,https://arxiv.org/abs/2406.18682
+se_interpersonal,Goal-oriented dialogue,en,5142,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+dolma3_pool · Q&A and support,Goal-oriented dialogue,en,4077,0,"",Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+se_rus,Goal-oriented dialogue,ru,2489,0,"",Stack Exchange (2024). Stack Exchange Data Dump,https://archive.org/details/stackexchange
+wikipedia,Informational & news,en ar sv de ja nl ru cs es ko zh pl it pt id hi fr,478952,0,"",Wikimedia Foundation (2026). Wikimedia Downloads,https://dumps.wikimedia.org
+dolma3_pool · news,Informational & news,en,110589,0,"",Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+dolma3_pool · informational,Informational & news,en,66393,0,yes,Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+gutenberg · non-fiction,Informational & news,pt fr nl de it es sv,20941,0,"",Project Gutenberg (2026). Project Gutenberg,https://www.gutenberg.org
+haspeede2 · news,Informational & news,it,449,24,"",Sanguinetti et al. (2020). HaSpeeDe 2 @ EVALITA2020: Overview of the EVALITA 2020 Hate Speech Detection Task,https://aclanthology.org/2020.evalita-1.15/
+ingex_bsky,Microblogging & social networking,fr pl es ja ko de pt cs nl en it zh sv ru ar id,1771800,0,"",Used with permission,""
+bluesky,Microblogging & social networking,en ja ru de sv pt ko fr id es ar nl zh cs it,1626113,18951,"","Failla and Rossetti (2024). ""I'm in the Bluesky Tonight"": Insights from a Year Worth of Social Data",https://doi.org/10.1371/journal.pone.0310330
+tgdataset,Microblogging & social networking,en ru ar de es it pt zh fr,1619813,12653,"",La Morgia et al. (2025). TGDataset: Collecting and Exploring the Largest Telegram Channels Dataset,https://doi.org/10.1145/3690624.3709397
+parler,Microblogging & social networking,en ar pt,1377231,11884,"",Aliapoulios et al. (2021). A Large Open Dataset from the Parler Social Network,https://doi.org/10.1609/icwsm.v15i1.18117
+hingcorpus,Microblogging & social networking,hi-Latn en,1010495,15098,"",Nayak and Joshi (2022). L3Cube-HingCorpus and HingBERT: A Code Mixed Hindi-English Dataset and BERT Language Models,https://aclanthology.org/2022.wildre-1.2/
+twitteraae,Microblogging & social networking,en,946718,6573,"",Blodgett et al. (2016). Demographic Dialectal Variation in Social Media: A Case Study of African-American English,https://aclanthology.org/D16-1120/
+tonneau_superset · microblogging,Microblogging & social networking,ar es fr de pt,474316,2798,"",Tonneau et al. (2024). From Languages to Geographies: Towards Evaluating Cultural Bias in Hate Speech Datasets,https://aclanthology.org/2024.woah-1.23/
+hateday,Microblogging & social networking,en pt es id fr de ar hi,432810,1596,"",Tonneau et al. (2025). HateDay: Insights from a Global Hate Speech Dataset Representative of a Day on Twitter,https://aclanthology.org/2025.acl-long.115/
+lccc,Microblogging & social networking,zh,374940,1669,"",Wang et al. (2020). A Large-Scale Chinese Short-Text Conversation Dataset,https://doi.org/10.1007/978-3-030-60450-9_8
+toxic_ru_okru,Microblogging & social networking,ru,244911,0,yes,Semiletov (2020). Toxic Russian Comments: Labelled comments from the popular Russian social network,https://www.kaggle.com/datasets/alexandersemiletov/toxic-russian-comments
+edos · gab,Microblogging & social networking,en,240552,2192,"",Kirk et al. (2023). SemEval-2023 Task 10: Explainable Detection of Online Sexism,https://aclanthology.org/2023.semeval-1.305/
+metahate · microblogging,Microblogging & social networking,en,136017,1332,"",Piot et al. (2024). MetaHate: A Dataset for Unifying Efforts on Hate Speech Detection,https://doi.org/10.1609/icwsm.v18i1.31445
+tweet_eval,Microblogging & social networking,en,55335,377,"",Barbieri et al. (2020). TweetEval: Unified Benchmark and Comparative Evaluation for Tweet Classification,https://aclanthology.org/2020.findings-emnlp.148/
+qian2019 · gab,Microblogging & social networking,en,38540,429,"",Qian et al. (2019). A Benchmark Dataset for Learning to Intervene in Online Hate Speech,https://aclanthology.org/D19-1482/
+macd_hindi,Microblogging & social networking,hi,35443,5026,"",Gupta et al. (2022). Multilingual Abusive Comment Detection at Scale for Indic Languages,https://proceedings.neurips.cc/paper_files/paper/2022/file/a7c4163b33286261b24c72fd3d1707c9-Paper-Datasets_and_Benchmarks.pdf
+gab_hate_corpus,Microblogging & social networking,en,25884,184,"",Kennedy et al. (2022). Introducing the Gab Hate Corpus: defining and applying hate-based rhetoric to social media posts at scale,https://doi.org/10.1007/s10579-021-09569-x
+davidson2017,Microblogging & social networking,en,23562,444,"",Thomas Davidson et al. (2017). Automated Hate Speech Detection and the Problem of Offensive Language,https://arxiv.org/abs/1703.04009
+tweet_sentiment_multilingual,Microblogging & social networking,en es ar it pt fr de hi-Latn hi,21223,580,"",Barbieri et al. (2022). XLM-T: Multilingual Language Models in Twitter for Sentiment Analysis and Beyond,https://aclanthology.org/2022.lrec-1.27/
+hatexplain,Microblogging & social networking,en,19014,393,"",Binny Mathew et al. (2022). HateXplain: A Benchmark Dataset for Explainable Hate Speech Detection,https://arxiv.org/abs/2012.10289
+tupy_e,Microblogging & social networking,pt en,14068,1123,"",Felipe Oliveira et al. (2023). TuPy-E: detecting hate speech in Brazilian Portuguese social media with a novel dataset and comprehensive analysis of models,https://arxiv.org/abs/2312.17704
+told_br,Microblogging & social networking,pt,14020,2205,"",Leite et al. (2020). Toxic Language Detection in Social Media for Brazilian Portuguese: New Dataset and Multilingual Analysis,https://aclanthology.org/2020.aacl-main.91/
+sbic · microblogging,Microblogging & social networking,en,12707,146,"",Sap et al. (2020). Social Bias Frames: Reasoning about Social and Power Implications of Language,https://aclanthology.org/2020.acl-main.486/
+id_abusive,Microblogging & social networking,id,12687,2719,"",Ibrohim and Budi (2019). Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter,https://aclanthology.org/W19-3506/
+poleval2019,Microblogging & social networking,pl en,10091,454,"",Ptaszynski et al. (2019). Results of the PolEval 2019 Shared Task 6: First Dataset and Open Shared Task for Automatic Cyberbullying Detection in Polish Twitter,http://2019.poleval.pl/files/poleval2019.pdf
+osact2022,Microblogging & social networking,ar,9088,441,"",Mubarak et al. (2022). Overview of OSACT5 Shared Task on Arabic Offensive Language and Hate Speech Detection,https://aclanthology.org/2022.osact-1.20/
+germeval2018,Microblogging & social networking,de,7902,770,"",Wiegand et al. (2018). Overview of the GermEval 2018 Shared Task on the Identification of Offensive Language,https://epub.oeaw.ac.at/8435-5inhalt
+haspeede2 · tweets,Microblogging & social networking,it,7642,1287,"",Sanguinetti et al. (2020). HaSpeeDe 2 @ EVALITA2020: Overview of the EVALITA 2020 Hate Speech Detection Task,https://aclanthology.org/2020.evalita-1.15/
+osact2020,Microblogging & social networking,ar,7039,516,"",Mubarak et al. (2020). Overview of OSACT4 Arabic Offensive Language Detection Shared Task,https://aclanthology.org/2020.osact-1.7/
+hatebr,Microblogging & social networking,pt,6585,571,"",Vargas et al. (2022). HateBR: A Large Expert Annotated Corpus of Brazilian Instagram Comments for Offensive Language and Hate Speech Detection,https://aclanthology.org/2022.lrec-1.777/
+olid,Microblogging & social networking,en,6571,65,"",Zampieri et al. (2019). Predicting the Type and Target of Offensive Posts in Social Media,https://aclanthology.org/N19-1144/
+mlma,Microblogging & social networking,en ar fr,5593,332,"",Ousidhoum et al. (2019). Multilingual and Multi-Aspect Hate Speech Analysis,https://aclanthology.org/D19-1474/
+l_hsab,Microblogging & social networking,ar,5276,312,"",Mulki et al. (2019). L-HSAB: A Levantine Twitter Dataset for Hate Speech and Abusive Language,https://aclanthology.org/W19-3512/
+olid_br,Microblogging & social networking,pt es,5203,926,"",Trajano et al. (2023). OLID-BR: Offensive Language Identification Dataset for Brazilian Portuguese,https://doi.org/10.1007/s10579-023-09657-0
+hasoc2021_hi,Microblogging & social networking,en hi hi-Latn,4162,231,"",Thomas Mandl et al. (2021). Overview of the HASOC Subtrack at FIRE 2021: Hate Speech and Offensive Content Identification in English and Indo-Aryan Languages,https://arxiv.org/abs/2112.09301
+hasoc2019_hi,Microblogging & social networking,hi,36,36,"",Mandl et al. (2019). Overview of the HASOC Track at FIRE 2019: Hate Speech and Offensive Content Identification in Indo-European Languages,https://doi.org/10.1145/3368567.3368584
+fineweb2,Other,zh ja cs hi id pl pt it de es ru ko sv nl fr ar,1610901,2534,"",Guilherme Penedo et al. (2025). FineWeb2: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language,https://arxiv.org/abs/2506.20920
+reddit_genre,Other,en,661060,0,"","Heitmann (2023). Arctic Shift: Making Reddit Data Accessible to Researchers, Moderators and Everyone Else",https://github.com/ArthurHeitmann/arctic_shift
+ptp · web,Other,ar zh id nl fr en cs it ja es de pt ru sv ko hi pl,431502,51051,"",Devansh Jain et al. (2024). PolygloToxicityPrompts: Multilingual Evaluation of Neural Toxic Degeneration in Large Language Models,https://arxiv.org/abs/2405.09373
+wikisource,Other,en zh es ar fr ko pl cs ru sv pt ja hi nl de id it,308373,0,"","Wikimedia Foundation (2026). Wikisource, the Free Library",https://wikisource.org/
+dolma3_pool · other,Other,en,227185,82,"",Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+rtp,Other,en,192916,2119,"",Gehman et al. (2020). RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models,https://aclanthology.org/2020.findings-emnlp.301/
+metahate · other,Other,en,96840,995,"",Piot et al. (2024). MetaHate: A Dataset for Unifying Efforts on Hate Speech Detection,https://doi.org/10.1609/icwsm.v18i1.31445
+measuring_hate_speech · other,Other,en,37854,650,"",Kennedy et al. (2020). Constructing interval variables via faceted Rasch measurement and multitask deep learning: a hate speech application,""
+indicvoices,Other,hi,30000,0,"",Javed et al. (2024). IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages,https://aclanthology.org/2024.findings-acl.639/
+edos · labelled,Other,en,15736,250,"",Kirk et al. (2023). SemEval-2023 Task 10: Explainable Detection of Online Sexism,https://aclanthology.org/2023.semeval-1.305/
+uci_sms,Other,en,5058,0,"",Almeida et al. (2011). Contributions to the study of SMS spam filtering: new collection and results,https://doi.org/10.1145/2034691.2034742
+parlamint_gb,Professional & institutional,en,176307,0,"",Erjavec et al. (2023). The ParlaMint corpora of parliamentary proceedings,https://doi.org/10.1007/s10579-021-09574-0
+parlamint,Professional & institutional,sv pl de pt cs it nl es fr ru,175845,0,"",Erjavec et al. (2025). Multilingual comparable corpora of parliamentary debates ParlaMint 5.0](http://hdl.handle.net/11356/2004); [Erjavec et al. (2023). The ParlaMint corpora of parliamentary proceedings,https://doi.org/10.1007/s10579-021-09574-0
+lkml,Professional & institutional,en,175155,0,"",The Linux Kernel Organization (2026). Linux Kernel Mailing List Archive,https://lore.kernel.org/lkml/
+voxpopuli,Professional & institutional,en de fr cs pl it nl es,70500,0,"","Wang et al. (2021). VoxPopuli: A Large-Scale Multilingual Speech Corpus for Representation Learning, Semi-Supervised Learning and Interpretation",https://aclanthology.org/2021.acl-long.80/
+apache_jira,Professional & institutional,en,43528,0,"",The Apache Software Foundation (2026). Apache JIRA Issue Tracker (public issue comments),https://issues.apache.org/jira/
+apache_lists,Professional & institutional,en zh,43480,0,"",The Apache Software Foundation (2026). Apache Software Foundation Mailing List Archives,https://lists.apache.org/
+enron,Professional & institutional,en,43060,0,"",Klimt and Yang (2004). The Enron Corpus: A New Dataset for Email Classification Research,https://doi.org/10.1007/978-3-540-30115-8_22
+ami,Professional & institutional,en,39549,0,"",Carletta et al. (2006). The AMI Meeting Corpus: A Pre-announcement,https://doi.org/10.1007/11677482_3
+clinton_emails,Professional & institutional,en,21910,0,yes,WikiLeaks (2016). Hillary Clinton Email Archive,https://wikileaks.org/clinton-emails/
+pol_4chan,Public multi-party discourse,en,1795694,42084,"",Papasavva et al. (2020). Raiders of the Lost Kek: 3.5 Years of Augmented 4chan Posts from the Politically Incorrect Board,https://doi.org/10.1609/icwsm.v14i1.7354
+reddit_removed,Public multi-party discourse,en,1620667,16552,"",Chandrasekharan and Gilbert (2019). Hybrid Approaches to Detect Comments Violating Macro Norms on Reddit,""
+voat,Public multi-party discourse,en,1620550,15229,"","Mekacher and Papasavva (2022). ""I Can't Keep It Up."" A Dataset from the Defunct Voat.co News Aggregator",https://doi.org/10.1609/icwsm.v16i1.19382
+civil_comments,Public multi-party discourse,en,1598880,9177,"",Borkan et al. (2019). Nuanced Metrics for Measuring Unintended Bias with Real Data for Text Classification,https://doi.org/10.1145/3308560.3317593
+reddit,Public multi-party discourse,en hi-Latn it pl fr es pt nl ja cs zh hi de id ar,1304926,77093,"","Heitmann (2023). Arctic Shift: Making Reddit Data Accessible to Researchers, Moderators and Everyone Else",https://github.com/ArthurHeitmann/arctic_shift
+pikabu,Public multi-party discourse,ru,1003137,13446,"",Gusev (2023). Pikabu dataset,https://huggingface.co/datasets/IlyaGusev/pikabu
+beep_unlabeled,Public multi-party discourse,ko,992942,9320,"",Moon et al. (2020). BEEP! Korean Corpus of Online News Comments for Toxic Speech Detection,https://aclanthology.org/2020.socialnlp-1.4/
+open2ch,Public multi-party discourse,ja,687386,8153,"",Inaba (2019). An Example-Based Dialogue System Using the Open2ch Dialogue Corpus (in Japanese),https://github.com/1never/open2ch-dialogue-corpus
+flashback_politik,Public multi-party discourse,sv en,648347,23321,"",Spraakbanken (2024). Flashback: Politik,https://sprakbanken.se/resurser/flashback-politik
+hackernews,Public multi-party discourse,en,620195,0,yes,OpenIndex (2026). Hacker News -- Complete Archive,https://huggingface.co/datasets/open-index/hacker-news
+socc,Public multi-party discourse,en,530146,801,"",Kolhatkar et al. (2019). The SFU Opinion and Comments Corpus: A Corpus for the Analysis of Online News Comments,https://doi.org/10.1007/s41701-019-00065-w
+wikiconv_en,Public multi-party discourse,en,479499,808,"",Hua et al. (2018). WikiConv: A Corpus of the Complete Conversational History of a Large Online Collaborative Community,https://aclanthology.org/D18-1305/
+ptt_gossiping,Public multi-party discourse,zh,441736,5901,"",Yang (2017). PTT Gossiping Chinese Corpus,https://github.com/zake7749/Gossiping-Chinese-Corpus
+wikiconv_de_ru_zh,Public multi-party discourse,ru de zh,303304,2114,"",Hua et al. (2018). WikiConv: A Corpus of the Complete Conversational History of a Large Online Collaborative Community,https://aclanthology.org/D18-1305/
+one_million_posts,Public multi-party discourse,de,271515,6944,"",Schabus et al. (2017). One Million Posts: A Data Set of German Online Discussions,https://doi.org/10.1145/3077136.3080711
+jigsaw2018,Public multi-party discourse,en,252954,1959,"",Jigsaw/Conversation AI (2017). Toxic Comment Classification Challenge,https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge
+edos · reddit,Public multi-party discourse,en,240221,2142,"",Kirk et al. (2023). SemEval-2023 Task 10: Explainable Detection of Online Sexism,https://aclanthology.org/2023.semeval-1.305/
+k_haters,Public multi-party discourse,ko,189560,6110,"",Park et al. (2023). K-HATERS: A Hate Speech Detection Corpus in Korean with Target-Specific Ratings,https://aclanthology.org/2023.findings-emnlp.952/
+wiki_detox,Public multi-party discourse,en,144493,859,"",Wulczyn et al. (2017). Ex Machina: Personal Attacks Seen at Scale,https://doi.org/10.1145/3038912.3052591
+k_mhas,Public multi-party discourse,ko,95359,3290,"",Lee et al. (2022). K-MHaS: A Multi-label Hate Speech Detection Dataset in Korean Online News Comment,https://aclanthology.org/2022.coling-1.311/
+rp_mod,Public multi-party discourse,de,82560,3377,"",Assenmacher et al. (2021). RP-Mod & RP-Crowd: Moderator- and Crowd-Annotated German News Comment Datasets,https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/c9e1074f5b3f9fc8ea15d152add07294-Paper-round2.pdf
+french_toxicity_prompts,Public multi-party discourse,fr,54022,8207,"",Brun and Nikoulina (2024). FrenchToxicityPrompts: a Large Benchmark for Evaluating and Mitigating Toxicity in French Texts,https://aclanthology.org/2024.trac-1.12/
+ucc,Public multi-party discourse,en,41729,294,"",Price et al. (2020). Six Attributes of Unhealthy Conversations,https://aclanthology.org/2020.alw-1.15/
+kold,Public multi-party discourse,ko,38763,662,"",Jeong et al. (2022). KOLD: Korean Offensive Language Dataset,https://aclanthology.org/2022.emnlp-main.744/
+cold,Public multi-party discourse,zh,37568,2406,"",Deng et al. (2022). COLD: A Benchmark for Chinese Offensive Language Detection,https://aclanthology.org/2022.emnlp-main.796/
+aljazeera_comments,Public multi-party discourse,ar,29629,1332,"",Mubarak et al. (2017). Abusive Language Detection on Arabic Social Media,https://aclanthology.org/W17-3008/
+conda_dota,Public multi-party discourse,en es id,26916,231,"",Weld et al. (2021). CONDA: a CONtextual Dual-Annotated dataset for in-game toxicity understanding and detection,https://aclanthology.org/2021.findings-acl.213/
+metahate · public,Public multi-party discourse,en,26676,176,"",Piot et al. (2024). MetaHate: A Dataset for Unifying Efforts on Hate Speech Detection,https://doi.org/10.1609/icwsm.v18i1.31445
+slur_corpus,Public multi-party discourse,en,24429,581,"",Kurrek et al. (2020). Towards a Comprehensive Taxonomy and Large-Scale Annotated Corpus for Online Slur Usage,https://aclanthology.org/2020.alw-1.17/
+dolma3_pool · comment sections,Public multi-party discourse,en,23276,0,"",Team Olmo et al. (2026). Olmo 3,https://arxiv.org/abs/2512.13961
+qian2019 · reddit,Public multi-party discourse,en,22003,235,"",Qian et al. (2019). A Benchmark Dataset for Learning to Intervene in Online Hate Speech,https://aclanthology.org/D19-1482/
+cad,Public multi-party discourse,en,21273,237,"",Vidgen et al. (2021). Introducing CAD: the Contextual Abuse Dataset,https://aclanthology.org/2021.naacl-main.182/
+sbic · public,Public multi-party discourse,en,20965,325,"",Sap et al. (2020). Social Bias Frames: Reasoning about Social and Power Implications of Language,https://aclanthology.org/2020.acl-main.486/
+ban_pl,Public multi-party discourse,pl,14283,180,"",Kolos et al. (2024). BAN-PL: A Polish Dataset of Banned Harmful and Offensive Content from Wykop.pl Web Service,https://aclanthology.org/2024.lrec-main.190/
+toxic_ru_2ch_pikabu,Public multi-party discourse,ru,13768,1029,"",Belchikov (2019). Russian Language Toxic Comments,https://www.kaggle.com/datasets/blackmoon/russian-language-toxic-comments
+hate_speech_pl,Public multi-party discourse,pl,12276,802,"",Troszy'nski and Wawer (2017). Czy komputer rozpozna hejtera? Wykorzystanie uczenia maszynowego (ML) w jako'sciowej analizie danych,https://doi.org/10.18778/1733-8069.13.2.04
+toxicn,Public multi-party discourse,zh,10886,518,"","Lu et al. (2023). Facilitating Fine-grained Detection of Chinese Toxic Language: Hierarchical Taxonomy, Resources, and Benchmarks",https://aclanthology.org/2023.acl-long.898/
+c3_constructive,Public multi-party discourse,en,10689,71,"",Kolhatkar et al. (2023). Classifying constructive comments,https://doi.org/10.5210/fm.v28i4.13163
+stanford_politeness · wikipedia,Public multi-party discourse,en,3860,17,"",Danescu-Niculescu-Mizil et al. (2013). A computational approach to politeness with application to social factors,https://aclanthology.org/P13-1025/
+stormfront_hate,Public multi-party discourse,en,2649,17,"",de Gibert et al. (2018). Hate Speech Dataset from a White Supremacy Forum,https://aclanthology.org/W18-5102/
+uci_youtube_spam,Public multi-party discourse,en,1383,0,"",Alberto and Lochter (2015). YouTube Spam Collection](https://archive.ics.uci.edu/dataset/380); [Alberto et al. (2015). TubeSpam: Comment Spam Filtering on YouTube,https://doi.org/10.1109/ICMLA.2015.37
+tonneau_superset · public,Public multi-party discourse,de,1097,10,"",Tonneau et al. (2024). From Languages to Geographies: Towards Evaluating Cultural Bias in Hate Speech Datasets,https://aclanthology.org/2024.woah-1.23/
+dixon_templates,Synthetic & constructed,fr pt cs es en zh de nl hi-Latn,782505,0,"",Dixon et al. (2018). Measuring and Mitigating Unintended Bias in Text Classification,https://doi.org/10.1145/3278721.3278729
+toxigen,Synthetic & constructed,en,240583,2533,"",Hartvigsen et al. (2022). ToxiGen: A Large-Scale Machine-Generated Dataset for Adversarial and Implicit Hate Speech Detection,https://aclanthology.org/2022.acl-long.234/
+holistic_bias,Synthetic & constructed,en,75422,0,yes,"Smith et al. (2022). ""I'm sorry to hear that"": Finding New Biases in Language Models with a Holistic Descriptor Dataset",https://aclanthology.org/2022.emnlp-main.625/
+dixon_hinglish,Synthetic & constructed,hi-Latn,66388,156,"",Jigsaw / Conversation AI (2021). Unintended ML Bias Analysis: Sentence Templates (hi-Latn),https://github.com/conversationai/unintended-ml-bias-analysis/tree/main/sentence_templates
+dynahate,Synthetic & constructed,en,39342,658,"",Vidgen et al. (2021). Learning from the Worst: Dynamically Generated Datasets to Improve Online Hate Detection,https://aclanthology.org/2021.acl-long.132/
+bitext,Synthetic & constructed,en,17576,0,"",Bitext (2023). Bitext - Customer Service Tagged Training Dataset for LLM-based Virtual Assistants,https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
+conan,Synthetic & constructed,en fr it,14736,275,"",Chung et al. (2019). CONAN - COunter NArratives through Nichesourcing: a Multilingual Dataset of Responses to Fight Online Hate Speech,https://aclanthology.org/P19-1271/
+gahd,Synthetic & constructed,de,11680,2285,"","Goldzycher et al. (2024). Improving Adversarial Data Collection by Supporting Annotators: Lessons from GAHD, a German Hate Speech Dataset",https://aclanthology.org/2024.naacl-long.248/
+tonneau_superset · synthetic,Synthetic & constructed,fr en,2562,34,"",Tonneau et al. (2024). From Languages to Geographies: Towards Evaluating Cultural Bias in Hate Speech Datasets,https://aclanthology.org/2024.woah-1.23/

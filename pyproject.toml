@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openperspective"
+description = "An open model distilled from the Perspective API: training, evaluation and serving code"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["torch>=2.4", "transformers>=4.56,<6", "safetensors", "numpy"]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn"]
+train = ["polars>=1.0", "pyarrow", "aiohttp"]
+case-studies = ["polars>=1.0", "pyarrow", "scipy"]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools]
+packages = ["openperspective"]
+
+[tool.setuptools.dynamic]
+version = { attr = "openperspective.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["B023", "B905"]

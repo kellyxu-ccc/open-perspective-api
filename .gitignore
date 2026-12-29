@@ -1,0 +1,21 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# data, keys and outputs
+/runs/
+/exported/
+/pred/
+/scores/
+/data/*/
+keys*.txt
+.env
+*.parquet
+*.npy
+*.arrow
+*.jsonl
+*.pt
+*.safetensors
+!/data/test_scores.parquet
