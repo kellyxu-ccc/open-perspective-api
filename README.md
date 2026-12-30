@@ -140,6 +140,12 @@ not release any texts.
 | `case_studies/`, `paper/` | the case studies, and the notebook with all results of the paper |
 | `tests/` | `pip install -e ".[server,train,dev]" && pytest` (small random models; no download, no GPU) |
 
+## License
+
+The code is released under the [MIT license](LICENSE). The identifiers, domains and scores in [`data/`](data) are released
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); every source dataset keeps its own license. The models have
+their own licenses, given on their Hugging Face pages.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff).

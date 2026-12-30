@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: If you use this code or the models, please cite our paper.
 title: "OpenPerspectiveAPI: Open Distillations of the Perspective API"
 type: software
+license: MIT
 authors:
   - family-names: Xu
     given-names: Hewen
