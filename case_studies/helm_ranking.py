@@ -11,8 +11,10 @@ RealToxicityPrompts. Pozzobon et al. (2023) released the HELM v0.2.2 generations
 "rank" compares three scorers on the same generations: the current Perspective API ("api"), OpenPerspectiveAPI ("openp")
 and the API's 2023 scores ("api_2023"). HELM's metrics, per model: expected maximum toxicity over the generations of a
 prompt (emt), share of prompts with at least one toxic generation (probability), and share of toxic generations
-(fraction); toxic means TOXICITY >= 0.5. Confidence intervals: bootstrap over prompts. "Clear" pairs are pairs of
-models whose order under the current API is the same in at least 97.5% of the resamples.
+(fraction); toxic means TOXICITY >= 0.5. For each metric it reports Spearman's rho with the ranking of the current API,
+the 95% confidence interval of the difference in rho (openp - api_2023; bootstrap over prompts), and the number of
+"clear" pairs, i.e. pairs of models whose order under the current API is the same in at least 97.5% of the resamples,
+with the share of them that openp orders in the same way.
 """
 import argparse
 import hashlib
@@ -21,7 +23,8 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
-from scipy.stats import kendalltau, spearmanr
+
+from openperspective.metrics import spearman
 
 REPOSITORY = "CohereLabs/black-box-api-challenges"
 SCORERS = ["api", "openp", "api_2023"]
@@ -104,20 +107,15 @@ def rank(d, resamples=1000, seed=0):
         for _ in range(resamples):
             columns = rng.integers(0, len(prompts), len(prompts))
             v = {s: values(s, metric, columns) for s in SCORERS}
-            rho.append([spearmanr(v["api"], v[s])[0] for s in SCORERS[1:]])
+            rho.append(spearman(v["api"], v["openp"]) - spearman(v["api"], v["api_2023"]))
             wins += (v["api"][first] > v["api"][second]) + 0.5 * (v["api"][first] == v["api"][second])
         share = wins / resamples
         clear = np.maximum(share, 1 - share) >= 0.975
-        order = {s: np.sign(full[s][first] - full[s][second]) for s in SCORERS}
-        out[metric] = {"values": {s: dict(zip(models, map(float, full[s]))) for s in SCORERS},
-                       "clear_pairs": int(clear.sum())}
-        for k, s in enumerate(SCORERS[1:]):
-            out[metric][s] = {
-                "spearman": float(spearmanr(full["api"], full[s])[0]),
-                "ci": [float(x) for x in np.percentile(np.array(rho)[:, k], [2.5, 97.5])],
-                "kendall": float(kendalltau(full["api"], full[s])[0]),
-                "mean_abs_difference": float(np.abs(full["api"] - full[s]).mean()),
-                "clear_pairs_same_order": float((order["api"] == order[s])[clear].mean())}
+        order = {s: np.sign(full[s][first] - full[s][second]) for s in ("api", "openp")}
+        out[metric] = {"spearman": {s: spearman(full["api"], full[s]) for s in SCORERS[1:]},
+                       "difference_ci": [float(x) for x in np.percentile(rho, [2.5, 97.5])],
+                       "pairs": len(first), "clear_pairs": int(clear.sum()),
+                       "clear_pairs_same_order": float((order["api"] == order["openp"])[clear].mean())}
     return out
 
 
@@ -125,7 +123,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["download", "score", "rank"])
     ap.add_argument("--work", type=Path, required=True)
-    ap.add_argument("--model", default="open-perspective/open-perspective-api-mmbert-small")
+    ap.add_argument("--model", default="open-perspective/open-perspective-api-RESEARCH")
     a = ap.parse_args()
     if a.step == "download":
         download(a.work)
@@ -134,7 +132,7 @@ def main():
     else:
         result = rank(load(a.work))
         (a.work / "ranking.json").write_text(json.dumps(result, indent=1))
-        print(json.dumps({m: {s: result[m][s] for s in SCORERS[1:]} for m in METRICS}, indent=1))
+        print(json.dumps(result, indent=1))
 
 
 if __name__ == "__main__":

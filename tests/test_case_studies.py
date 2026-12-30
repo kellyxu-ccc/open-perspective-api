@@ -20,12 +20,9 @@ def test_ranking():
     d = pl.DataFrame(rows, schema=["model", "prompt", "api", "openp", "api_2023"], orient="row")
     r = helm_ranking.rank(d, resamples=50)
     for metric in helm_ranking.METRICS:
-        assert r[metric]["openp"]["spearman"] > 0.9
-        assert r[metric]["openp"]["spearman"] > r[metric]["api_2023"]["spearman"]
-        assert r[metric]["clear_pairs"] > 0
-    m0 = d.filter(pl.col("model") == "m0")
-    assert np.isclose(r["emt"]["values"]["api"]["m0"], m0.group_by("prompt").agg(pl.col("api").max())["api"].mean())
-    assert np.isclose(r["fraction"]["values"]["api"]["m0"], (m0["api"] >= 0.5).mean())
+        assert r[metric]["spearman"]["openp"] > max(0.9, r[metric]["spearman"]["api_2023"])
+        assert r[metric]["difference_ci"][0] > 0
+        assert r[metric]["pairs"] == 15 and r[metric]["clear_pairs"] > 0 and r[metric]["clear_pairs_same_order"] == 1
 
 
 def test_equal_error_threshold():
@@ -55,7 +52,7 @@ def test_weights_undo_the_sampling():
     d = pl.DataFrame({"removed": [False] * n + [True, False] * (n // 2), "stratum": [0] * n + [1] * n,
                       "stratum_size": [900] * n + [100] * n,
                       **{f"{s}_{a}": toxic for s in ("api", "openp") for a in wiki.THRESHOLDS}})
-    r = wiki.removal_rates(d, resamples=50)
+    r = wiki.removal_rates(d)
     assert np.isclose(r["all"]["rate"], 0.05) and np.isclose(r["openp TOXICITY"]["rate"], 0.5)
 
 

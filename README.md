@@ -111,12 +111,17 @@ python -m openperspective.evaluate_human labels.parquet --models api openp detox
 ## Case studies
 
 [`case_studies/`](case_studies) repeats two published analyses with the current Perspective API and with our model
-(`pip install -e ".[train,case-studies]"`; the commands are at the top of each file):
+(`pip install -e ".[train]"`; the commands are at the top of each file):
 
 - `helm_ranking.py`: the ranking of 37 language models by toxicity in HELM
   ([Liang et al., 2023](https://arxiv.org/abs/2211.09110); [Pozzobon et al., 2023](https://arxiv.org/abs/2304.12397)).
 - `wikipedia_removals.py`: how often toxic comments on Wikipedia talk pages are removed within a day
   ([Hua et al., 2018](https://aclanthology.org/D18-1305/)).
+
+## Results of the paper
+
+[`paper/results.ipynb`](paper/results.ipynb) computes all results tables and statistics of the paper from the released
+scores; [`paper/README.md`](paper/README.md) describes its input.
 
 ## Data
 
@@ -132,7 +137,8 @@ not release any texts.
 | `openperspective/perspective_client.py`, `prepare_data.py`, `dedup.py`, `perturb.py` | scores, splits, duplicates, perturbed texts |
 | `openperspective/train.py`, `fit_language_head.py`, `export.py` | training |
 | `openperspective/predict.py`, `evaluate.py`, `evaluate_human.py`, `metrics.py` | evaluation |
-| `tests/` | `pip install -e ".[server,train,case-studies,dev]" && pytest` (small random models; no download, no GPU) |
+| `case_studies/`, `paper/` | the case studies, and the notebook with all results of the paper |
+| `tests/` | `pip install -e ".[server,train,dev]" && pytest` (small random models; no download, no GPU) |
 
 ## Citation
 

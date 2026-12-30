@@ -149,30 +149,16 @@ def removed_within_a_day(all_comments, all_deletions):
     return all_comments.select("id", removed=pl.col("id").is_in(d["id"].unique().implode()))
 
 
-def removal_rates(d, resamples=1000, seed=0):
+def removal_rates(d):
     """d: removed, stratum, stratum_size and <scorer>_<attribute> for the scorers api and openp."""
-    d = d.with_columns(w=pl.col("stratum_size") / pl.len().over("stratum"))
-    w, removed = d["w"].to_numpy(), d["removed"].to_numpy().astype(float)
-    classes = {"all": np.ones(d.height)}
+    w = (d["stratum_size"] / d.select(pl.len().over("stratum")).to_series()).to_numpy()
+    removed = d["removed"].to_numpy().astype(float)
+    classes = {"all": np.ones(d.height, dtype=bool)}
     for a, threshold in THRESHOLDS.items():
         for s in ("api", "openp"):
-            classes[f"{s} {a}"] = (d[f"{s}_{a}"].to_numpy() >= threshold).astype(float)
-    flagged = np.stack(list(classes.values()))
-    rng = np.random.default_rng(seed)
-
-    def rates(weights):
-        return (flagged @ (weights * removed)) / (flagged @ weights)
-
-    boot = np.stack([rates(w * rng.poisson(1, len(w))) for _ in range(resamples)])
-    names, rate = list(classes), rates(w)
-    out = {}
-    for i, k in enumerate(names):
-        interval = np.nanpercentile(boot[:, i], [2.5, 97.5]).tolist()
-        out[k] = {"comments": int(flagged[i].sum()), "rate": float(rate[i]), "ci": interval}
-    for a in THRESHOLDS:
-        difference = boot[:, names.index(f"openp {a}")] - boot[:, names.index(f"api {a}")]
-        out[f"openp - api {a}"] = {"ci": np.nanpercentile(difference, [2.5, 97.5]).tolist()}
-    return out
+            classes[f"{s} {a}"] = d[f"{s}_{a}"].to_numpy() >= threshold
+    return {k: {"comments": int(c.sum()), "rate": float(np.average(removed[c], weights=w[c]))}
+            for k, c in classes.items()}
 
 
 def analyze(work):
@@ -195,7 +181,7 @@ def main():
     ap.add_argument("--convokit", type=Path)
     ap.add_argument("--raw", type=Path)
     ap.add_argument("--n", type=int, default=105_000, help="comments to sample")
-    ap.add_argument("--model", default="open-perspective/open-perspective-api-mmbert-small")
+    ap.add_argument("--model", default="open-perspective/open-perspective-api-RESEARCH")
     a = ap.parse_args()
     a.work.mkdir(parents=True, exist_ok=True)
     if a.step == "comments":

@@ -27,7 +27,7 @@ from typing import Dict, List, Optional, Union
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-DEFAULT_MODEL = "open-perspective/open-perspective-api-mmbert-small"
+DEFAULT_MODEL = "open-perspective/open-perspective-api-RESEARCH"
 OTHER_THRESHOLD = 0.8
 PRODUCTION_ATTRIBUTES = ["TOXICITY", "SEVERE_TOXICITY", "IDENTITY_ATTACK", "INSULT", "PROFANITY", "THREAT"]
 

@@ -13,7 +13,7 @@ dependencies = ["torch>=2.4", "transformers>=4.56,<6", "safetensors", "numpy"]
 [project.optional-dependencies]
 server = ["fastapi", "uvicorn"]
 train = ["polars>=1.0", "pyarrow", "aiohttp"]
-case-studies = ["polars>=1.0", "pyarrow", "scipy"]
+paper = ["polars>=1.0", "pyarrow", "aiohttp", "jupyter"]
 dev = ["pytest", "httpx", "ruff"]
 
 [tool.setuptools]
@@ -31,3 +31,6 @@ line-length = 120
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "B"]
 ignore = ["B023", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402"]

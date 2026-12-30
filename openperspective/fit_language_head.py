@@ -40,8 +40,7 @@ def features(model, split, tokenizer, index, batch, workers):
 def agreement(head, x, y):
     """Share of rows where the head agrees with the label: overall, and averaged over the classes in the data."""
     ok = torch.cat([head(x[i:i + 65536]).argmax(-1) for i in range(0, len(x), 65536)]) == y
-    by_class = {LID_CLASSES[k]: float(ok[y == k].float().mean()) for k in y.unique().tolist()}
-    return float(ok.float().mean()), float(np.mean(list(by_class.values()))), by_class
+    return float(ok.float().mean()), float(np.mean([float(ok[y == k].float().mean()) for k in y.unique()]))
 
 
 def fit(x, y, x_val, y_val, hidden, epochs, batch, seed):
@@ -60,7 +59,7 @@ def fit(x, y, x_val, y_val, hidden, epochs, batch, seed):
                 loss.backward()
                 optimizer.step()
                 schedule.step()
-            overall, macro, _ = agreement(head, x_val, y_val)
+            overall, macro = agreement(head, x_val, y_val)
             print(json.dumps({"hidden": units, "epoch": epoch, "agreement": overall, "macro": macro}), flush=True)
             if best is None or macro > best[0]:
                 weights = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}

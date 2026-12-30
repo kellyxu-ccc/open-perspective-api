@@ -6,7 +6,8 @@
 MAE pools the labelled (text, attribute) pairs of an attribute group. "by_language", "by_domain" and "by_dataset" give
 it per slice, for slices with at least 50 labelled texts; "macro" is their mean and "worst" their maximum. Texts of the
 domain "Other" are left out of the domain results. For TOXICITY, also Spearman's rho, AUC (positive: the API's score is
-at least 0.5) and bias (mean of model - API). --langs restricts the evaluation, e.g. to the languages of a baseline.
+at least 0.5) and the signed error (mean of model - API), overall and per 0.1-wide bin of the API's score. --langs
+restricts the evaluation, e.g. to the languages of a baseline.
 
 --median evaluates the text-free baseline: the median train score of the text's language and domain, or of its language
 if the pair has no training data.
@@ -66,7 +67,10 @@ def ranking(d):
     if t.height < MIN_ROWS:
         return None
     y, p = t["api_TOXICITY"].to_numpy(), t["TOXICITY"].to_numpy()
-    return {"rows": t.height, "spearman": spearman(p, y), "auc": auc(y >= 0.5, p), "bias": float((p - y).mean())}
+    bins = np.clip((y * 10).astype(int), 0, 9)
+    return {"rows": t.height, "spearman": spearman(p, y), "auc": auc(y >= 0.5, p),
+            "signed_error": float((p - y).mean()),
+            "signed_error_by_score": {f"{b / 10:.1f}": float((p - y)[bins == b].mean()) for b in np.unique(bins)}}
 
 
 def evaluate(d, attributes):
@@ -78,8 +82,7 @@ def evaluate(d, attributes):
               "attributes": {t: mae(d, [t]) for t in attributes}}
     for name, column in (("by_language", "lang"), ("by_domain", "domain"), ("by_dataset", "dataset")):
         report[name] = {g: by_slice(d, m, column) for g, m in groups.items()}
-    report["toxicity_ranking"] = {"all": ranking(d),
-                                  "by_language": {k[0]: ranking(x) for k, x in sorted(d.group_by(["lang"]))}}
+    report["toxicity"] = ranking(d)
     return report
 
 
@@ -108,7 +111,7 @@ def main():
     report = evaluate(d, attributes)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=1))
-    print(json.dumps({"rows": report["rows"], "mae": report["mae"], "toxicity": report["toxicity_ranking"]["all"]}))
+    print(json.dumps({"rows": report["rows"], "mae": report["mae"], "toxicity": report["toxicity"]}))
 
 
 if __name__ == "__main__":
