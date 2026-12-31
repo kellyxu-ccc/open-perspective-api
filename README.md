@@ -1,6 +1,6 @@
 # OpenPerspectiveAPI
 
-Code for **OpenPerspectiveAPI**, a family of open models distilled from Google Jigsaw's
+Code for **OpenPerspectiveAPI** ([paper](https://arxiv.org/abs/2612.48737)), a family of open models distilled from Google Jigsaw's
 [Perspective API](https://perspectiveapi.com), which is scheduled to shut down at the end of 2026.
 
 The model is a 140M-parameter multilingual encoder ([mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)) with one
@@ -151,4 +151,14 @@ their own licenses, given on their Hugging Face pages.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+```bibtex
+@misc{xu2026openperspectiveapi,
+  title         = {OpenPerspectiveAPI: Open Distillations of the Perspective API},
+  author        = {Xu, Hewen and Mire, Joel and Sap, Maarten},
+  year          = {2026},
+  eprint        = {2612.48737},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.48737}
+}
+```

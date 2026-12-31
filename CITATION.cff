@@ -10,3 +10,16 @@ authors:
     given-names: Joel
   - family-names: Sap
     given-names: Maarten
+preferred-citation:
+  type: article
+  title: "OpenPerspectiveAPI: Open Distillations of the Perspective API"
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.48737"
+  url: "https://arxiv.org/abs/2612.48737"
+  authors:
+    - family-names: Xu
+      given-names: Hewen
+    - family-names: Mire
+      given-names: Joel
+    - family-names: Sap
+      given-names: Maarten
