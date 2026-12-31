@@ -21,9 +21,7 @@ import polars as pl
 
 from .attributes import GROUPS
 from .data import Split, read_targets
-from .metrics import auc, spearman
-
-MIN_ROWS = 50
+from .metrics import by_slice, mae, ranking
 
 
 def frame(split, targets):
@@ -41,36 +39,6 @@ def median_predictions(train, d, targets):
         out = out.join(lang, on="lang", how="left", maintain_order="left")
         out = out.with_columns(pl.coalesce("_p", "_l").alias(t)).drop("_p", "_l")
     return out.drop("lang", "domain")
-
-
-def mae(d, attributes):
-    """Pooled over the labelled (text, attribute) pairs."""
-    err = [(d[t] - d[f"api_{t}"]).abs().drop_nulls() for t in attributes]
-    n = sum(len(e) for e in err)
-    return sum(float(e.sum()) for e in err) / n if n else None
-
-
-def by_slice(d, attributes, column):
-    out = {}
-    labelled = d.filter(pl.any_horizontal(pl.col(f"api_{t}").is_not_null() for t in attributes))
-    for (name,), rows in labelled.group_by([column]):
-        if name is not None and rows.height >= MIN_ROWS and not (column == "domain" and name == "Other"):
-            out[name] = mae(rows, attributes)
-    if not out:
-        return None
-    values = list(out.values())
-    return {"macro": float(np.mean(values)), "worst": max(values), "values": dict(sorted(out.items()))}
-
-
-def ranking(d):
-    t = d.filter(pl.col("api_TOXICITY").is_not_null())
-    if t.height < MIN_ROWS:
-        return None
-    y, p = t["api_TOXICITY"].to_numpy(), t["TOXICITY"].to_numpy()
-    bins = np.clip((y * 10).astype(int), 0, 9)
-    return {"rows": t.height, "spearman": spearman(p, y), "auc": auc(y >= 0.5, p),
-            "signed_error": float((p - y).mean()),
-            "signed_error_by_score": {f"{b / 10:.1f}": float((p - y)[bins == b].mean()) for b in np.unique(bins)}}
 
 
 def evaluate(d, attributes):

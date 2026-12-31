@@ -13,6 +13,7 @@ import torch
 from openperspective import train
 from openperspective.attributes import ENGLISH_ONLY, TARGETS, TOXICITY
 from openperspective.data import Split
+from openperspective.prepare_data import build, read_scores, read_texts
 
 STEPS = ["--batch", "64", "--epochs", "3", "--lr", "3e-3", "--workers", "0", "--log-every", "10", "--max-length", "32"]
 
@@ -73,6 +74,17 @@ def test_splits(data, corpus):
     for i, (uid, lang) in enumerate(rows["test"].select("uid", "lang").iter_rows()):
         assert test.text_at(i) == text.get(uid, text["t7"])
         assert np.isnan(test.y[i][TARGETS.index(ENGLISH_ONLY[0])]) == (lang == "de")
+
+
+def test_labelled_texts_have_no_copy_in_train_or_val(work, data):
+    texts, scores = read_texts([work / "texts.parquet"]), read_scores([work / "scores.jsonl"])
+    share = {"test_share": 0.1, "val_share": 0.1}
+    before, _ = build(texts, scores, **share)
+    labelled = [before[s]["text"][0].upper() for s in ("train", "val", "test")]  # upper case: still a copy
+    after, count = build(texts, scores, eval_texts=labelled, **share)
+    assert count["val_copies_of_evaluation_texts"] == count["train_copies_of_evaluation_texts"] == 1
+    seen = {t.upper() for s in ("train", "val") for t in after[s]["text"]}
+    assert not seen & set(labelled[:2]) and after["test"].height == before["test"].height
 
 
 def test_learns(run):

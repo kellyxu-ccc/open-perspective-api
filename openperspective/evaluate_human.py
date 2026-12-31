@@ -3,10 +3,12 @@
     python -m openperspective.evaluate_human labels.parquet --models api openp detoxify --pairs openp:api
 
 labels.parquet, one row per text: source, positive (the human label), and <model>|<attribute> score columns. Use only
-texts that have no exact or near copy in the training data (openperspective.dedup.DuplicateIndex).
+texts that have no exact or near copy in the training or validation data (openperspective.prepare_data --eval-texts, or
+openperspective.dedup.DuplicateIndex).
 
-Each source is scored with the attribute closest to what was annotated (column "attribute": TOXICITY, IDENTITY_ATTACK
-for hate speech, INSULT for offensiveness; default TOXICITY). Models without that attribute are scored with their
+Each source is scored with the attribute closest to what was annotated (column "attribute"; default TOXICITY). The paper
+uses IDENTITY_ATTACK for hate speech and TOXICITY for all other labels, including "offensive": that label often covers
+swearing that is not aimed at anyone, which INSULT does not. Models without the attribute are scored with their
 TOXICITY. Sources need at least 30 positive texts. Confidence intervals: 1,000 bootstrap resamples within the positive
 and negative texts of each source, the same resamples for all models, so that differences are paired.
 """

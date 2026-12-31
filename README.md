@@ -120,12 +120,14 @@ python -m openperspective.evaluate_human labels.parquet --models api openp detox
 
 ## Results of the paper
 
-[`paper/results.ipynb`](paper/results.ipynb) computes all results tables and statistics of the paper from the released
-scores; [`paper/README.md`](paper/README.md) describes its input.
+[`paper/results.ipynb`](paper/results.ipynb) computes all results tables and statistics of the paper. It downloads the
+[released scores](https://huggingface.co/datasets/open-perspective/open-perspective-api-scores) by itself and needs
+no texts, no PyTorch and no GPU; see [`paper/README.md`](paper/README.md).
 
 ## Data
 
-[`data/`](data) has the list of the datasets we used, and the identifiers and Perspective API scores of the test set. We do
+[`data/`](data) lists the datasets we used. The identifiers, metadata and scores of all texts are in the dataset
+[open-perspective-api-scores](https://huggingface.co/datasets/open-perspective/open-perspective-api-scores). We do
 not release any texts.
 
 ## Repository
@@ -142,8 +144,9 @@ not release any texts.
 
 ## License
 
-The code is released under the [MIT license](LICENSE). The identifiers, domains and scores in [`data/`](data) are released
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); every source dataset keeps its own license. The models have
+The code is released under the [MIT license](LICENSE). The [identifiers, metadata and
+scores](https://huggingface.co/datasets/open-perspective/open-perspective-api-scores) are released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); every source dataset keeps its own license. The models have
 their own licenses, given on their Hugging Face pages.
 
 ## Citation

@@ -17,8 +17,9 @@ Steps
      to originals that were kept.
   4. Draw test and validation by group. Groups of more than --big-group rows stay in train, since one of them would
      dominate the test set.
-  5. Remove from train every exact or near copy (MinHash, estimated Jaccard similarity >= 0.9) of an evaluation text:
-     val, test, heldout_datasets and --eval-texts.
+  5. Remove exact and near copies (MinHash, estimated Jaccard similarity >= 0.9) of evaluation texts: copies of
+     --eval-texts from val, then copies of val, test, heldout_datasets and --eval-texts from train. The labelled texts
+     in --eval-texts therefore have no copy in the data used for training or for choosing the checkpoint.
 """
 import argparse
 import hashlib
@@ -155,10 +156,16 @@ def build(texts, scores, heldout=(), eval_texts=(), source_cap=1_600_000, thin=5
 
     splits = {s: d.filter(pl.col("split") == s).drop("split") for s in ("train", "val", "test")}
     splits["heldout_datasets"] = held
-    references = [t for s in ("val", "test", "heldout_datasets") for t in splits[s]["text"]] + list(eval_texts)
-    copy = pl.Series(copies_of(splits["train"]["text"].to_list(), references, workers), dtype=pl.Boolean)
-    count["train_copies_of_evaluation_texts"] = int(copy.sum())
-    splits["train"] = splits["train"].filter(~copy)
+
+    def remove_copies(split, references):
+        copy = pl.Series(copies_of(splits[split]["text"].to_list(), references, workers), dtype=pl.Boolean)
+        count[f"{split}_copies_of_evaluation_texts"] = int(copy.sum())
+        splits[split] = splits[split].filter(~copy)
+
+    if eval_texts:
+        remove_copies("val", list(eval_texts))
+    evaluated = [t for s in ("val", "test", "heldout_datasets") for t in splits[s]["text"]]
+    remove_copies("train", evaluated + list(eval_texts))
     count.update({s: x.height for s, x in splits.items()})
     return splits, count
 
@@ -170,7 +177,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--heldout", nargs="*", default=[], help="datasets that are never trained on")
     ap.add_argument("--eval-texts", nargs="*", type=Path, default=[],
-                    help="parquet files with a text column, e.g. human-labelled test sets, to keep out of train")
+                    help="parquet files with a text column, e.g. labelled test sets, to keep out of train and val")
     ap.add_argument("--source-cap", type=int, default=1_600_000)
     ap.add_argument("--thin", type=int, default=50_000)
     ap.add_argument("--perturbed-share", type=float, default=0.014)

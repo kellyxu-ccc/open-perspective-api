@@ -16,22 +16,12 @@ training, validation and test, and 8 that are held out completely.
 | `instances` | scored texts after removing duplicates and limiting large sources |
 | `perturbed` | how many of them are perturbed copies that we generated: typos, misspelled or obfuscated words, back-translations and style rewrites |
 | `held_out` | `yes`: never used for training, validation or the main test set |
+| `in_nc`, `in_comm` | `yes`: its texts are also in the data of the NC or COMM variant, whose sources allow non-commercial or commercial use; `part`: some of them |
 | `reference`, `url` | source |
 
 Every dataset keeps its own licence and terms of use; check them before you use a dataset.
 
-## Perspective API scores of the test set
+## Scores
 
-[`test_scores.parquet`](test_scores.parquet) has the Perspective API's scores, collected from October 2026, for 363,463
-of the 381,353 test texts. It has no texts: `uid` names the dataset and the text's id or position in it. The 17,890 test
-texts of `ingex_bsky` are left out, because their ids contain account identifiers.
-
-| Column | Meaning |
-|---|---|
-| `uid` | identifier of the text; perturbed copies have the id of the original and the kind of perturbation (`id\|kind`) |
-| `dataset`, `domain` | as in `datasets.csv`; perturbed copies have those of the original |
-| `lang` | language |
-| `perturbed` | whether the text is a perturbed copy |
-| 20 attribute columns | the API's score, rounded to 4 decimals; empty if we have none, mostly because the API does not support the attribute in that language |
-
-The identifiers, domains and scores are released under CC BY 4.0.
+The scores of the Perspective API and of our models are on Hugging Face, one row per text:
+[open-perspective-api-scores](https://huggingface.co/datasets/open-perspective/open-perspective-api-scores).
